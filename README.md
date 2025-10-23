@@ -4,6 +4,8 @@
 
 Stop manually copying tasks from meeting notes. This tool watches your meeting transcripts, uses AI to extract tasks, and automatically creates them in Asana, Todoist, Notion, or your preferred task manager.
 
+**📖 New here? Start with the [Quick Start Guide](./QUICKSTART.md) - get up and running in 15 minutes!**
+
 ---
 
 ## ✨ Features
