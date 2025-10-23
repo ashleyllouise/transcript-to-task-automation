@@ -22,6 +22,35 @@ Stop manually entering tasks. This tool watches your meetings, emails, Slack cha
 
 ---
 
+## 👥 Who This Is For
+
+This tool is designed for **technical users** who are comfortable with:
+- Command line / terminal
+- Environment variables and API keys
+- Python and pip
+- Git and GitHub
+
+If that's you, you can get this running in 15 minutes. If you're not technical but want to use this tool, see below for help.
+
+---
+
+## 🆘 Need Setup Help?
+
+**Not comfortable with the command line?** Use [Claude Code](https://claude.com/claude-code) to walk you through the setup step-by-step:
+
+1. Install Claude Code
+2. Clone this repository
+3. Ask Claude Code: "Help me set up AI Task Capture Automation"
+4. Claude will guide you through configuration, API setup, and testing
+
+Claude Code can help you:
+- Set up API keys and credentials
+- Edit configuration files
+- Debug connection issues
+- Test your setup
+
+---
+
 ## 🚀 Quick Start
 
 ### 1. Install
