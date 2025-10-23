@@ -4,7 +4,7 @@
 Show HN: AI Task Capture – Auto-extract tasks from meetings, Slack, email
 
 ## URL:
-https://github.com/ashleyllouise/transcript-to-task-automation
+https://github.com/ashleyllouise/ai-task-automation
 
 ## Text (optional comment to post immediately):
 
@@ -39,7 +39,7 @@ It's designed for technical users (requires CLI comfort), but we've added a guid
 
 Happy to answer questions or help with setup!
 
-Repo: https://github.com/ashleyllouise/transcript-to-task-automation
+Repo: https://github.com/ashleyllouise/ai-task-automation
 
 ---
 

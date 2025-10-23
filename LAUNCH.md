@@ -210,7 +210,7 @@ If not, I'll get to it in [timeframe].
 ```markdown
 ![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Stars](https://img.shields.io/github/stars/yourusername/transcript-to-task-automation)
+![Stars](https://img.shields.io/github/stars/yourusername/ai-task-automation)
 ```
 
 ---

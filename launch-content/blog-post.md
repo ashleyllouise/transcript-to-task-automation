@@ -236,8 +236,8 @@ export ASANA_TOKEN="your-token"
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/ashleyllouise/transcript-to-task-automation.git
-cd transcript-to-task-automation
+git clone https://github.com/ashleyllouise/ai-task-automation.git
+cd ai-task-automation
 pip install -r requirements.txt
 ```
 
@@ -358,7 +358,7 @@ Instead of building a monolith, I built plugins. Now contributors can add integr
 
 ## Try It Out
 
-**Repo:** https://github.com/ashleyllouise/transcript-to-task-automation
+**Repo:** https://github.com/ashleyllouise/ai-task-automation
 
 **Quick Start:** 15-minute setup guide in the docs
 

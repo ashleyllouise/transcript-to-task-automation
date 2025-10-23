@@ -4,7 +4,7 @@ GitHub topics help people discover your repository. Here's how to add them:
 
 ## Steps:
 
-1. Go to your repository: https://github.com/ashleyllouise/transcript-to-task-automation
+1. Go to your repository: https://github.com/ashleyllouise/ai-task-automation
 
 2. Look for the **About** section (right sidebar, near the top)
 

@@ -18,8 +18,8 @@ Get up and running in 15 minutes!
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ashleyllouise/transcript-to-task-automation.git
-cd transcript-to-task-automation
+git clone https://github.com/ashleyllouise/ai-task-automation.git
+cd ai-task-automation
 ```
 
 ### 2. Install dependencies
@@ -191,11 +191,11 @@ cat > ~/Library/LaunchAgents/com.transcript-automation.plist << 'EOF'
     <key>ProgramArguments</key>
     <array>
         <string>/usr/bin/python3</string>
-        <string>/FULL/PATH/TO/transcript-to-task-automation/src/main.py</string>
+        <string>/FULL/PATH/TO/ai-task-automation/src/main.py</string>
     </array>
 
     <key>WorkingDirectory</key>
-    <string>/FULL/PATH/TO/transcript-to-task-automation</string>
+    <string>/FULL/PATH/TO/ai-task-automation</string>
 
     <key>EnvironmentVariables</key>
     <dict>
@@ -209,10 +209,10 @@ cat > ~/Library/LaunchAgents/com.transcript-automation.plist << 'EOF'
     <integer>3600</integer>
 
     <key>StandardOutPath</key>
-    <string>/FULL/PATH/TO/transcript-to-task-automation/automation.log</string>
+    <string>/FULL/PATH/TO/ai-task-automation/automation.log</string>
 
     <key>StandardErrorPath</key>
-    <string>/FULL/PATH/TO/transcript-to-task-automation/automation_error.log</string>
+    <string>/FULL/PATH/TO/ai-task-automation/automation_error.log</string>
 </dict>
 </plist>
 EOF
@@ -272,7 +272,7 @@ Now whenever you have a Google Meet call with transcript enabled:
 
 - [Full Documentation](./README.md)
 - [Contributing Guide](./CONTRIBUTING.md)
-- [Report Issues](https://github.com/ashleyllouise/transcript-to-task-automation/issues)
+- [Report Issues](https://github.com/ashleyllouise/ai-task-automation/issues)
 
 ---
 

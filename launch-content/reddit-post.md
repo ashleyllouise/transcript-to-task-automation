@@ -88,7 +88,7 @@ v1.0 just launched. Looking for:
 
 ---
 
-**Repo:** https://github.com/ashleyllouise/transcript-to-task-automation
+**Repo:** https://github.com/ashleyllouise/ai-task-automation
 
 **Quick Start:** 15-min setup guide in the repo
 

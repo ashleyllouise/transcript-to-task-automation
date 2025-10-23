@@ -2,7 +2,7 @@
 
 ![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![GitHub Stars](https://img.shields.io/github/stars/ashleyllouise/transcript-to-task-automation?style=social)
+![GitHub Stars](https://img.shields.io/github/stars/ashleyllouise/ai-task-automation?style=social)
 ![Status](https://img.shields.io/badge/status-v1.0%20released-success)
 
 > **Automatically extract actionable tasks from meetings, emails, Slack, and more → Create them in your task manager instantly**
@@ -61,8 +61,8 @@ Claude Code can help you:
 ### 1. Install
 
 ```bash
-git clone https://github.com/yourusername/transcript-to-task-automation.git
-cd transcript-to-task-automation
+git clone https://github.com/ashleyllouise/ai-task-automation.git
+cd ai-task-automation
 pip install -r requirements.txt
 ```
 
@@ -246,8 +246,8 @@ If this saves you time, please star the repo and share it with others who might 
 
 ## 📬 Contact & Support
 
-- **Issues:** [GitHub Issues](https://github.com/yourusername/transcript-to-task-automation/issues)
-- **Discussions:** [GitHub Discussions](https://github.com/yourusername/transcript-to-task-automation/discussions)
+- **Issues:** [GitHub Issues](https://github.com/ashleyllouise/ai-task-automation/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/ashleyllouise/ai-task-automation/discussions)
 
 ---
 

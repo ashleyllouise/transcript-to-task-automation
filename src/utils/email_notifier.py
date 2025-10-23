@@ -66,7 +66,7 @@ Tasks Created from Transcript: {transcript_name}
             text_body += f"\n   {task['url']}"
         text_body += "\n"
 
-    text_body += "\n---\nAutomated by transcript-to-task-automation\n"
+    text_body += "\n---\nAutomated by ai-task-automation\n"
 
     part = MIMEText(text_body, 'plain')
     msg.attach(part)

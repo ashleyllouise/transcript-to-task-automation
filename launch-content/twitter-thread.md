@@ -124,7 +124,7 @@ If you manage tasks from meetings/emails/Slack, this might save you hours.
 
 Built this in public. Happy to answer questions below 👇
 
-https://github.com/ashleyllouise/transcript-to-task-automation
+https://github.com/ashleyllouise/ai-task-automation
 
 ---
 
