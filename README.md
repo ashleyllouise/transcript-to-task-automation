@@ -1,5 +1,10 @@
 # 🤖 AI Task Capture Automation
 
+![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![GitHub Stars](https://img.shields.io/github/stars/ashleyllouise/transcript-to-task-automation?style=social)
+![Status](https://img.shields.io/badge/status-v1.0%20released-success)
+
 > **Automatically extract actionable tasks from meetings, emails, Slack, and more → Create them in your task manager instantly**
 
 Stop manually entering tasks. This tool watches your meetings, emails, Slack channels, and notes - then uses AI to extract action items and automatically creates them in Asana, Notion, Linear, or your preferred task manager.
