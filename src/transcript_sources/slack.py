@@ -49,68 +49,91 @@ class SlackSource(TranscriptSource):
 
         slack_config = config.get("slack", {})
 
-        # Get bot token from environment
-        token_env = slack_config.get("bot_token_env", "SLACK_BOT_TOKEN")
-        self.bot_token = os.getenv(token_env)
+        # Get workspaces to monitor
+        self.workspaces = slack_config.get("workspaces", [])
 
-        if not self.bot_token:
-            raise ValueError(f"Slack bot token not found in environment: {token_env}")
+        if not self.workspaces:
+            raise ValueError("No Slack workspaces configured")
 
-        self.client = WebClient(token=self.bot_token)
+        # Initialize clients for each workspace
+        self.workspace_clients = {}
+        for workspace in self.workspaces:
+            workspace_name = workspace.get("name")
+            token_env = workspace.get("bot_token_env")
 
-        # Get channels to monitor
-        self.channels_to_monitor = slack_config.get("channels_to_monitor", [])
+            if not workspace_name or not token_env:
+                print(f"Warning: Skipping workspace with missing name or token_env")
+                continue
+
+            bot_token = os.getenv(token_env)
+            if not bot_token:
+                print(f"Warning: Slack token not found for {workspace_name}: {token_env}")
+                continue
+
+            self.workspace_clients[workspace_name] = {
+                "client": WebClient(token=bot_token),
+                "channels": workspace.get("channels_to_monitor", [])
+            }
+
+        if not self.workspace_clients:
+            raise ValueError("No valid Slack workspaces configured")
 
         # Message lookback settings
         self.max_messages = slack_config.get("max_messages_per_channel", 100)
 
     def get_recent_transcripts(self, hours: int = 24) -> List[Transcript]:
-        """Get recent Slack messages from monitored channels"""
-
-        if not self.channels_to_monitor:
-            print("No Slack channels configured for monitoring")
-            return []
+        """Get recent Slack messages from all monitored workspaces and channels"""
 
         transcripts = []
 
         # Calculate time threshold (Slack uses Unix timestamps)
         oldest_timestamp = (datetime.utcnow() - timedelta(hours=hours)).timestamp()
 
-        for channel_config in self.channels_to_monitor:
-            channel_id = channel_config.get("id")
-            channel_name = channel_config.get("name", channel_id)
+        # Process each workspace
+        for workspace_name, workspace_info in self.workspace_clients.items():
+            client = workspace_info["client"]
+            channels = workspace_info["channels"]
 
-            try:
-                # Get channel history
-                result = self.client.conversations_history(
-                    channel=channel_id,
-                    oldest=str(oldest_timestamp),
-                    limit=self.max_messages
-                )
+            if not channels:
+                print(f"No channels configured for workspace: {workspace_name}")
+                continue
 
-                messages = result.get("messages", [])
+            # Process each channel in this workspace
+            for channel_config in channels:
+                channel_id = channel_config.get("id")
+                channel_name = channel_config.get("name", channel_id)
 
-                if not messages:
-                    continue
+                try:
+                    # Get channel history
+                    result = client.conversations_history(
+                        channel=channel_id,
+                        oldest=str(oldest_timestamp),
+                        limit=self.max_messages
+                    )
 
-                # Convert messages to readable text
-                conversation_text = self._format_messages(messages)
+                    messages = result.get("messages", [])
 
-                transcript = Transcript(
-                    id=f"slack:{channel_id}:{int(oldest_timestamp)}",
-                    name=f"#{channel_name} - Last {hours}h",
-                    text=conversation_text,
-                    source=f"slack:{channel_name}"
-                )
+                    if not messages:
+                        continue
 
-                transcripts.append(transcript)
+                    # Convert messages to readable text
+                    conversation_text = self._format_messages(messages, client, channel_id)
 
-            except SlackApiError as e:
-                print(f"Error fetching Slack channel {channel_name}: {e.response['error']}")
+                    transcript = Transcript(
+                        id=f"slack:{workspace_name}:{channel_id}:{int(oldest_timestamp)}",
+                        name=f"{workspace_name} #{channel_name} - Last {hours}h",
+                        text=conversation_text,
+                        source=f"slack:{workspace_name}:{channel_name}"
+                    )
+
+                    transcripts.append(transcript)
+
+                except SlackApiError as e:
+                    print(f"Error fetching Slack channel {workspace_name}/{channel_name}: {e.response['error']}")
 
         return transcripts
 
-    def _format_messages(self, messages: List[Dict[str, Any]]) -> str:
+    def _format_messages(self, messages: List[Dict[str, Any]], client: WebClient, channel_id: str) -> str:
         """Format Slack messages into readable text"""
 
         # Sort by timestamp (oldest first)
@@ -139,8 +162,8 @@ class SlackSource(TranscriptSource):
             # Include thread replies if any
             if msg.get("thread_ts") and msg.get("reply_count", 0) > 0:
                 try:
-                    thread_result = self.client.conversations_replies(
-                        channel=msg["channel"],
+                    thread_result = client.conversations_replies(
+                        channel=channel_id,
                         ts=msg["thread_ts"]
                     )
 
@@ -155,16 +178,26 @@ class SlackSource(TranscriptSource):
         return "\n".join(formatted)
 
     def test_connection(self) -> bool:
-        """Test if Slack API connection is working"""
+        """Test if Slack API connection is working for all workspaces"""
 
-        try:
-            # Try to get bot info
-            response = self.client.auth_test()
-            return response.get("ok", False)
-
-        except SlackApiError as e:
-            print(f"Slack connection test failed: {e.response['error']}")
+        if not self.workspace_clients:
             return False
+
+        # Test each workspace
+        for workspace_name, workspace_info in self.workspace_clients.items():
+            try:
+                client = workspace_info["client"]
+                # Try to get bot info
+                response = client.auth_test()
+                if not response.get("ok", False):
+                    print(f"Slack connection test failed for workspace: {workspace_name}")
+                    return False
+
+            except SlackApiError as e:
+                print(f"Slack connection test failed for {workspace_name}: {e.response['error']}")
+                return False
+
+        return True
 
 
 # Helper function for slash command (to be used in a separate bot server)

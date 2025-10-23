@@ -1,9 +1,9 @@
-# Transcript to Task Automation - Configuration File
+# AI Task Capture Automation - Configuration File
 # Copy this to config.yml and fill in your details
 
-# Where your meeting transcripts come from
+# Where your tasks come from
 transcript_source:
-  type: google_drive  # Options: google_drive, local_folder, zoom (coming soon), otter (coming soon)
+  type: google_drive  # Options: google_drive, email, slack, plain_text
 
   # Google Drive settings (if type: google_drive)
   google_drive:
@@ -19,10 +19,38 @@ transcript_source:
     # OAuth credentials file (create via Google Cloud Console)
     client_secret_file: client_secret.json
 
-  # Local folder settings (if type: local_folder)
-  # local_folder:
-  #   path: ~/Documents/transcripts
-  #   watch_interval: 300  # Check every 5 minutes
+  # Email settings (if type: email)
+  # email:
+  #   accounts:
+  #     - email: you@example.com
+  #       label: main
+  #     - email: work@company.com
+  #       label: work
+  #   client_secret_file: client_secret.json  # Same as Google Drive
+  #   search_query: "is:unread"  # Gmail search query
+
+  # Slack settings (if type: slack)
+  # slack:
+  #   workspaces:
+  #     - name: "Work"
+  #       bot_token_env: SLACK_BOT_TOKEN_WORK
+  #       channels_to_monitor:
+  #         - id: C0123456789
+  #           name: "product-team"
+  #         - id: C9876543210
+  #           name: "eng-team"
+  #     - name: "Client ABC"
+  #       bot_token_env: SLACK_BOT_TOKEN_CLIENT
+  #       channels_to_monitor:
+  #         - id: C1111111111
+  #           name: "requests"
+  #   max_messages_per_channel: 100
+
+  # Plain text settings (if type: plain_text)
+  # plain_text:
+  #   text: "Your text content here"  # Direct text
+  #   # OR
+  #   file: "path/to/notes.txt"  # Path to text file
 
 # Which AI provider to use for extracting tasks from transcripts
 llm_provider:
@@ -45,23 +73,29 @@ llm_provider:
 
 # Where to create the extracted tasks
 task_manager:
-  type: asana  # Options: asana, todoist (coming soon), notion (coming soon), linear (coming soon)
+  type: asana  # Options: asana, notion, linear, todoist (coming soon)
 
-  # Asana settings
+  # Asana settings (teams/agencies)
   asana:
     api_key_env: ASANA_TOKEN  # Environment variable containing personal access token
     workspace_id: "1234567890"  # Find at: https://app.asana.com/api/1.0/workspaces
     project_id: "0987654321"  # Default project for new tasks
 
+  # Notion settings (individuals/small teams)
+  # notion:
+  #   api_key_env: NOTION_API_KEY  # From: https://www.notion.so/my-integrations
+  #   database_id: "abc123def456"  # From database URL
+
+  # Linear settings (engineering teams)
+  # linear:
+  #   api_key_env: LINEAR_API_KEY  # From: https://linear.app/settings/api
+  #   team_id: "TEAM_abc123"  # From team URL
+  #   project_id: "PROJECT_xyz789"  # Optional: default project
+
   # Todoist settings (coming soon)
   # todoist:
   #   api_key_env: TODOIST_API_KEY
   #   project_id: "2123456789"
-
-  # Notion settings (coming soon)
-  # notion:
-  #   api_key_env: NOTION_API_KEY
-  #   database_id: "abc123"
 
 # Email notifications (optional)
 notifications:
