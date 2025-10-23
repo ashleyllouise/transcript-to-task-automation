@@ -1,0 +1,45 @@
+# Sensitive configuration and credentials
+config.yml
+client_secret*.json
+*.pickle
+*token*.json
+credentials.txt
+.env
+
+# Generated/working files
+processed_transcripts.json
+*.log
+transcripts/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/

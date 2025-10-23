@@ -1,0 +1,100 @@
+# Transcript to Task Automation - Configuration File
+# Copy this to config.yml and fill in your details
+
+# Where your meeting transcripts come from
+transcript_source:
+  type: google_drive  # Options: google_drive, local_folder, zoom (coming soon), otter (coming soon)
+
+  # Google Drive settings (if type: google_drive)
+  google_drive:
+    # List all Google accounts to monitor
+    accounts:
+      - email: you@example.com
+        label: main  # Short name for this account
+        folder_name: "meet recordings"  # Name of folder containing transcripts
+      # - email: work@company.com
+      #   label: work
+      #   folder_name: "meet recordings"
+
+    # OAuth credentials file (create via Google Cloud Console)
+    client_secret_file: client_secret.json
+
+  # Local folder settings (if type: local_folder)
+  # local_folder:
+  #   path: ~/Documents/transcripts
+  #   watch_interval: 300  # Check every 5 minutes
+
+# Which AI provider to use for extracting tasks from transcripts
+llm_provider:
+  type: gemini  # Options: gemini, openai (coming soon), claude (coming soon), ollama (coming soon)
+
+  # Gemini settings
+  gemini:
+    api_key_env: GEMINI_API_KEY  # Environment variable containing API key
+    model: gemini-2.5-flash-preview-05-20  # Or: gemini-pro, gemini-2.5-pro-preview-03-25
+
+  # OpenAI settings (coming soon)
+  # openai:
+  #   api_key_env: OPENAI_API_KEY
+  #   model: gpt-4
+
+  # Ollama settings (self-hosted, coming soon)
+  # ollama:
+  #   host: http://localhost:11434
+  #   model: llama2
+
+# Where to create the extracted tasks
+task_manager:
+  type: asana  # Options: asana, todoist (coming soon), notion (coming soon), linear (coming soon)
+
+  # Asana settings
+  asana:
+    api_key_env: ASANA_TOKEN  # Environment variable containing personal access token
+    workspace_id: "1234567890"  # Find at: https://app.asana.com/api/1.0/workspaces
+    project_id: "0987654321"  # Default project for new tasks
+
+  # Todoist settings (coming soon)
+  # todoist:
+  #   api_key_env: TODOIST_API_KEY
+  #   project_id: "2123456789"
+
+  # Notion settings (coming soon)
+  # notion:
+  #   api_key_env: NOTION_API_KEY
+  #   database_id: "abc123"
+
+# Email notifications (optional)
+notifications:
+  enabled: true  # Set to false to disable
+  email_from: you@example.com
+  email_to: you@example.com
+
+  # Gmail SMTP settings
+  smtp:
+    server: smtp.gmail.com
+    port: 587
+    password_env: GMAIL_APP_PASSWORD  # Use app password, not your real password!
+    # Get app password: https://myaccount.google.com/apppasswords
+
+# Automation settings
+automation:
+  check_interval: 3600  # How often to check for new transcripts (seconds). 3600 = 1 hour
+
+  # Lookback window for first run (hours)
+  initial_lookback: 24  # Only check last 24 hours on first run
+
+  # Logging
+  log_file: automation.log
+  log_level: INFO  # Options: DEBUG, INFO, WARNING, ERROR
+
+# Advanced settings (optional)
+advanced:
+  # Skip transcripts already processed
+  processed_log: processed_transcripts.json
+
+  # Maximum transcript size to process (characters)
+  max_transcript_size: 500000
+
+  # Retry settings for API calls
+  max_retries: 3
+  retry_delay: 5  # seconds
