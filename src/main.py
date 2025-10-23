@@ -19,8 +19,13 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 # Import plugins
 from transcript_sources.google_drive import GoogleDriveSource
+from transcript_sources.plain_text import PlainTextSource
+from transcript_sources.email import EmailSource
+from transcript_sources.slack import SlackSource
 from llm_providers.gemini import GeminiProvider
 from task_managers.asana import AsanaTaskManager
+from task_managers.notion import NotionTaskManager
+from task_managers.linear import LinearTaskManager
 from task_managers.base import Task
 from utils.email_notifier import send_notification
 
@@ -66,8 +71,12 @@ class TranscriptAutomation:
 
         if source_type == 'google_drive':
             return GoogleDriveSource(source_config)
-        # elif source_type == 'local_folder':
-        #     return LocalFolderSource(source_config)
+        elif source_type == 'plain_text':
+            return PlainTextSource(source_config)
+        elif source_type == 'email':
+            return EmailSource(source_config)
+        elif source_type == 'slack':
+            return SlackSource(source_config)
         else:
             raise ValueError(f"Unsupported transcript source: {source_type}")
 
@@ -90,6 +99,10 @@ class TranscriptAutomation:
 
         if tm_type == 'asana':
             return AsanaTaskManager(tm_config)
+        elif tm_type == 'notion':
+            return NotionTaskManager(tm_config)
+        elif tm_type == 'linear':
+            return LinearTaskManager(tm_config)
         # elif tm_type == 'todoist':
         #     return TodoistTaskManager(tm_config)
         else:

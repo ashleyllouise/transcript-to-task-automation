@@ -1,8 +1,10 @@
-# 🎙️ Transcript to Task Automation
+# 🤖 AI Task Capture Automation
 
-> **Automatically extract actionable tasks from meeting transcripts and create them in your task manager of choice**
+> **Automatically extract actionable tasks from meetings, emails, Slack, and more → Create them in your task manager instantly**
 
-Stop manually copying tasks from meeting notes. This tool watches your meeting transcripts, uses AI to extract tasks, and automatically creates them in Asana, Todoist, Notion, or your preferred task manager.
+Stop manually entering tasks. This tool watches your meetings, emails, Slack channels, and notes - then uses AI to extract action items and automatically creates them in Asana, Notion, Linear, or your preferred task manager.
+
+**Never miss an action item again.**
 
 **📖 New here? Start with the [Quick Start Guide](./QUICKSTART.md) - get up and running in 15 minutes!**
 
@@ -88,10 +90,13 @@ You review and adjust as needed
 
 ## 🔧 Supported Integrations
 
-### Transcript Sources
-- ✅ **Google Drive** (watches "meet recordings" folders)
-- ✅ **Local Folder** (drop transcripts manually)
+### Task Sources
+- ✅ **Google Drive** (watches "meet recordings" folders, multi-account)
+- ✅ **Email** (Gmail API, extract requests from emails)
+- ✅ **Slack** (channel monitoring, slash commands)
+- ✅ **Plain Text** (paste notes, upload files)
 - 🚧 **Zoom Cloud** (coming soon)
+- 🚧 **Microsoft Teams** (coming soon)
 - 🚧 **Otter.ai API** (coming soon)
 
 ### AI Providers
@@ -101,13 +106,13 @@ You review and adjust as needed
 - 🚧 **Ollama** (self-hosted, privacy-focused)
 
 ### Task Managers
-- ✅ **Asana**
+- ✅ **Asana** (teams/agencies)
+- ✅ **Notion** (individuals/small teams)
+- ✅ **Linear** (engineering teams)
 - 🚧 **Todoist** (template provided)
-- 🚧 **Notion**
-- 🚧 **Linear**
 - 🚧 **ClickUp**
 - 🚧 **GitHub Issues**
-- 🚧 **Trello**
+- 🚧 **Jira**
 
 *Want to add support for your favorite tool? See [CONTRIBUTING.md](./CONTRIBUTING.md)*
 
