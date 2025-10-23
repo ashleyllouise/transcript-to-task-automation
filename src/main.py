@@ -10,9 +10,10 @@ import os
 import sys
 import json
 import yaml
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Dict, Any, List
+from difflib import SequenceMatcher
 
 # Add src directory to path
 sys.path.insert(0, str(Path(__file__).parent))
@@ -129,6 +130,58 @@ class TranscriptAutomation:
         }
         self._save_processed_log()
 
+    def _is_duplicate_task(self, task_name: str, threshold: float = 0.85) -> bool:
+        """
+        Check if a task is a duplicate of recently created tasks.
+
+        Args:
+            task_name: Name of the task to check
+            threshold: Similarity threshold (0-1). Default 0.85 = 85% similar
+
+        Returns:
+            True if duplicate found, False otherwise
+        """
+        # Get tasks created in last 24 hours
+        cutoff_time = datetime.now() - timedelta(hours=24)
+
+        for transcript_id, info in self.processed_transcripts.items():
+            # Check if this transcript was processed recently
+            try:
+                processed_time = datetime.fromisoformat(info.get('processed_at', ''))
+                if processed_time < cutoff_time:
+                    continue
+            except:
+                continue
+
+            # Check tasks from this transcript
+            for created_task in info.get('tasks_created', []):
+                existing_name = created_task.get('name', '')
+
+                # Calculate similarity
+                similarity = SequenceMatcher(
+                    None,
+                    task_name.lower().strip(),
+                    existing_name.lower().strip()
+                ).ratio()
+
+                if similarity >= threshold:
+                    print(f"         ⏭️  Skipping duplicate (similar to: '{existing_name}')")
+                    return True
+
+        return False
+
+    def _record_created_task(self, transcript_id: str, task_name: str):
+        """Record a task that was successfully created"""
+        if transcript_id in self.processed_transcripts:
+            if 'tasks_created' not in self.processed_transcripts[transcript_id]:
+                self.processed_transcripts[transcript_id]['tasks_created'] = []
+
+            self.processed_transcripts[transcript_id]['tasks_created'].append({
+                'name': task_name,
+                'created_at': datetime.now().isoformat()
+            })
+            self._save_processed_log()
+
     def process_transcripts(self, lookback_hours: int = None):
         """
         Main processing loop.
@@ -199,9 +252,16 @@ class TranscriptAutomation:
                 created_tasks = []
 
                 for task in tasks:
+                    # Check for duplicates (skip if similar task created in last 24h)
+                    if self._is_duplicate_task(task.name):
+                        continue
+
+                    # Create task
                     result = self.task_manager.create_task(task)
                     if result:
                         created_tasks.append(result)
+                        # Record that we created this task
+                        self._record_created_task(transcript.id, task.name)
                         print(f"         ✓ {task.name}")
                     else:
                         print(f"         ✗ Failed: {task.name}")
